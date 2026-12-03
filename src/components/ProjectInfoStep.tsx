@@ -7,7 +7,25 @@ interface ProjectInfoStepProps {
   onChange: (name: keyof FormData) => (value: string) => void;
 }
 
-const FIELDS: { id: keyof FormErrors; label: string; placeholder: string }[] = [
+interface Field {
+  id: keyof FormErrors;
+  label: string;
+  placeholder: string;
+  type?: string;
+  errorText?: string;
+}
+
+const REQUIRED_TEXT = 'See väli on kohustuslik';
+
+const FIELDS: Field[] = [
+  { id: 'name', label: 'Kontaktisiku nimi', placeholder: 'Ees- ja perekonnanimi' },
+  {
+    id: 'email',
+    label: 'Kontaktisiku e-post',
+    placeholder: 'nimi@email.ee',
+    type: 'email',
+    errorText: 'Palun sisestage korrektne e-posti aadress',
+  },
   { id: 'projectName', label: 'Projekti nimi', placeholder: 'Projekti nimi' },
   { id: 'client', label: 'Tellija', placeholder: 'Tellija organisatsioon/nimi' },
   { id: 'contractor', label: 'Täitja', placeholder: 'Täitja organisatsioon/nimi' },
@@ -28,9 +46,13 @@ export const ProjectInfoStep = ({ formData, errors, onChange }: ProjectInfoStepP
               onChange={onChange(field.id)}
               placeholder={field.placeholder}
               required
-              input={{ required: true }}
+              input={{ required: true, type: field.type }}
               invalid={errors[field.id]}
-              helper={errors[field.id] ? { text: 'See väli on kohustuslik', type: 'error' } : undefined}
+              helper={
+                errors[field.id]
+                  ? { text: formData[field.id].trim() && field.errorText ? field.errorText : REQUIRED_TEXT, type: 'error' }
+                  : undefined
+              }
             />
           ))}
         </VerticalSpacing>

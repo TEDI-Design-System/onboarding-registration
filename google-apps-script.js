@@ -19,6 +19,25 @@
 const SPREADSHEET_ID = 'YOUR_SPREADSHEET_ID_HERE';
 const SHEET_NAME = 'Registrations';
 
+// Columns are positional: HEADERS and rowData in doPost must stay in the same
+// order as the live sheet. Headers are only written when the sheet is created,
+// so a new column also needs its header added to the existing sheet by hand.
+const HEADERS = [
+  'Timestamp',
+  'Onboarding Aeg',
+  'Kontaktisiku Nimi',
+  'Kontaktisiku E-post',
+  'Projekti Nimi',
+  'Klient',
+  'Töövõtja',
+  'Projektijuht',
+  'Figma Liikmed',
+  'Koosoleku Osalejad',
+  'Frontend Raamistik',
+  'TEDI Kasutamise Küsimused',
+  'Teamsi Link'
+];
+
 // Simple GET handler for testing
 function doGet(e) {
   try {
@@ -78,19 +97,8 @@ function doPost(e) {
       Logger.log('Creating new sheet: ' + SHEET_NAME);
       sheet = ss.insertSheet(SHEET_NAME);
       // Add headers
-      sheet.appendRow([
-        'Timestamp',
-        'Onboarding Aeg',
-        'Projekti Nimi',
-        'Klient',
-        'Töövõtja',
-        'Projektijuht',
-        'Figma Liikmed',
-        'Koosoleku Osalejad',
-        'Frontend Raamistik',
-        'TEDI Kasutamise Küsimused'
-      ]);
-      sheet.getRange('A1:J1').setFontWeight('bold');
+      sheet.appendRow(HEADERS);
+      sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
       sheet.setFrozenRows(1);
     }
 
@@ -99,6 +107,8 @@ function doPost(e) {
     const rowData = [
       timestamp,
       data.onboardingTime || '',
+      data.name || '',
+      data.email || '',
       data.projectName || '',
       data.client || '',
       data.contractor || '',
@@ -106,14 +116,15 @@ function doPost(e) {
       data.figmaMembers || '',
       data.meetingParticipants || '',
       data.frontendFramework || '',
-      data.tediUsageQuestions || ''
+      data.tediUsageQuestions || '',
+      data.teamsLink || ''
     ];
 
     Logger.log('Appending row: ' + JSON.stringify(rowData));
     sheet.appendRow(rowData);
 
     // Auto-resize columns
-    sheet.autoResizeColumns(1, 10);
+    sheet.autoResizeColumns(1, HEADERS.length);
 
     Logger.log('Data saved successfully');
 
@@ -147,18 +158,7 @@ function testSetup() {
   let sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) {
     sheet = ss.insertSheet(SHEET_NAME);
-    sheet.appendRow([
-      'Timestamp',
-      'Onboarding Aeg',
-      'Projekti Nimi',
-      'Klient',
-      'Töövõtja',
-      'Projektijuht',
-      'Figma Liikmed',
-      'Koosoleku Osalejad',
-      'Frontend Raamistik',
-      'TEDI Kasutamise Küsimused'
-    ]);
+    sheet.appendRow(HEADERS);
     Logger.log('Created new sheet: ' + SHEET_NAME);
   } else {
     Logger.log('Sheet already exists: ' + SHEET_NAME);

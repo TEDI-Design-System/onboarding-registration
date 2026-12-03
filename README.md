@@ -7,9 +7,11 @@ Registration form for TEDI onboarding sessions and Figma license requests, publi
 A four-step form:
 
 1. **Onboardingu aeg**: choose an onboarding session time. Only upcoming sessions are listed; when there are none, the step shows a notice and can be skipped
-2. **Projekti info**: project name, client, contractor and project manager (required)
+2. **Projekti info**: contact person's name and e-mail (`Kontaktisiku nimi`, `Kontaktisiku e-post`), project name, client, contractor and project manager (all required; the e-mail must be a valid address)
 3. **Ligipääsud ja litsentsid**: team members who need a Figma license, and meeting participants
 4. **Lisainfo**: front-end framework and questions about using TEDI
+
+After a successful registration, the thank-you page shows the chosen session and its Teams link, and offers a **Lisa kalendrisse** button that downloads the session as a calendar file (`tedi-onboarding.ics`) with the Teams link in it. Without a chosen session the button isn't shown.
 
 ## Prerequisites
 
@@ -34,6 +36,8 @@ npm install
 5. Copy the Web App URL (`https://script.google.com/macros/s/.../exec`).
 
 To check the setup, run the `testSetup` function in the Apps Script editor. It creates a `Registrations` sheet with headers.
+
+The sheet's columns are positional: `HEADERS` and the row in `doPost` must follow the live sheet's column order, and the headers are only written when the sheet is created. When the script gains new columns, add them to the existing sheet by hand in the same position, then redeploy the script (**Deploy → Manage deployments → Edit → New version**). The latest additions are `Kontaktisiku Nimi` and `Kontaktisiku E-post` (columns C–D) and `Teamsi Link` (column M, the last one).
 
 ### 3. Configure the environment
 
@@ -65,9 +69,11 @@ Session dates and the links shown after registration live in `content.config.js`
 
 ```javascript
 export const ONBOARDING_DATES = [
-  { date: '2026-10-21', start: '13:00', end: '14:15' },
+  { date: '2026-10-21', start: '13:00', end: '14:15', teamsLink: 'https://teams.microsoft.com/l/meetup-join/...' },
 ];
 ```
+
+`teamsLink` is optional. When set, it is shown on the thank-you page, added to the downloadable calendar event and saved to the sheet. When empty, the calendar event says the link will be sent before the session.
 
 Times are in Estonian time; summer and winter time are handled automatically. The form shows the session as "21. oktoober 2026 kell 13:00–14:15", and the same text is saved to the sheet. Sessions that have already started are hidden. When no upcoming sessions are left, the first step shows a notice instead of the time choice, and people can still register. Those rows are saved with `Ootab uut aega` in the session column, so they need a follow-up once a new session is scheduled.
 

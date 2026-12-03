@@ -7,11 +7,15 @@ interface OnboardingSession {
   date: string;
   start: string;
   end: string;
+  teamsLink?: string;
 }
 
 export interface OnboardingDate {
   id: string;
   label: string;
+  start: Date;
+  end: Date;
+  teamsLink: string;
 }
 
 const TIME_ZONE = 'Europe/Tallinn';
@@ -38,4 +42,14 @@ const toLabel = (session: OnboardingSession): string =>
 // Sessions that haven't started yet, evaluated when the page loads
 export const UPCOMING_DATES: OnboardingDate[] = (ONBOARDING_DATES as OnboardingSession[])
   .filter((session) => toEstonianTime(session.date, session.start).getTime() > Date.now())
-  .map((session) => ({ id: `date-${session.date}-${session.start}`, label: toLabel(session) }));
+  .map((session) => ({
+    id: `date-${session.date}-${session.start}`,
+    label: toLabel(session),
+    start: toEstonianTime(session.date, session.start),
+    end: toEstonianTime(session.date, session.end),
+    teamsLink: session.teamsLink?.trim() ?? '',
+  }));
+
+// The form stores the chosen session by its label
+export const findSessionByLabel = (label: string): OnboardingDate | undefined =>
+  UPCOMING_DATES.find((session) => session.label === label);

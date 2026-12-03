@@ -6,9 +6,11 @@
 // "21. oktoober 2026 kell 13:00–14:15".
 // Sessions that have started are hidden; when none are left, the form shows
 // a notice instead and people can still register.
+// teamsLink (optional) is the session's Teams meeting link. It is saved to the
+// sheet and added to the calendar event people can download after registering.
 export const ONBOARDING_DATES = [
-  { date: '2026-10-21', start: '13:00', end: '14:15' },
-  { date: '2026-11-26', start: '15:00', end: '16:15' }
+  { date: '2026-10-21', start: '13:00', end: '14:15', teamsLink: '' },
+  { date: '2026-11-26', start: '15:00', end: '16:15', teamsLink: '' }
 ];
 
 // TEDI related links

@@ -11,7 +11,9 @@ interface UseFormDataReturn {
   setErrors: Dispatch<SetStateAction<FormErrors>>;
 }
 
-export const useFormData = (): UseFormDataReturn => {
+export const isValidEmail = (value: string): boolean => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+
+export const useFormData =(): UseFormDataReturn => {
   const [formData, setFormData] = useState<FormData>(INITIAL_FORM_DATA);
   const [errors, setErrors] = useState<FormErrors>(INITIAL_ERRORS);
 
@@ -36,6 +38,8 @@ export const useFormData = (): UseFormDataReturn => {
 
   const validateStep2 = (): boolean => {
     const newErrors: FormErrors = {
+      name: !formData.name.trim(),
+      email: !isValidEmail(formData.email),
       projectName: !formData.projectName.trim(),
       client: !formData.client.trim(),
       contractor: !formData.contractor.trim(),
