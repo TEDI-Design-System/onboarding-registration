@@ -25,6 +25,8 @@ export interface FormData {
 }
 
 export interface FormErrors {
+  name: boolean;
+  email: boolean;
   projectName: boolean;
   client: boolean;
   contractor: boolean;
@@ -48,6 +50,8 @@ export const INITIAL_FORM_DATA: FormData = {
 };
 
 export const INITIAL_ERRORS: FormErrors = {
+  name: false,
+  email: false,
   projectName: false,
   client: false,
   contractor: false,

@@ -1,4 +1,5 @@
 import { FormData } from '../constants/formDefaults';
+import { findSessionByLabel } from '../constants/dates';
 
 interface SubmitResponse {
   status: string;
@@ -23,7 +24,10 @@ export const submitToGoogleSheets = async (formData: FormData): Promise<SubmitRe
     figmaMembers: JSON.stringify(formData.figmaMembers || []),
     meetingParticipants: JSON.stringify(formData.meetingParticipants || []),
     frontendFramework: formData.frontendFramework || '',
-    tediUsageQuestions: formData.tediUsageQuestions || ''
+    tediUsageQuestions: formData.tediUsageQuestions || '',
+    name: formData.name.trim(),
+    email: formData.email.trim(),
+    teamsLink: findSessionByLabel(formData.onboardingTime)?.teamsLink || ''
   };
 
   console.log('Submitting data to Google Sheets:', dataToSubmit);

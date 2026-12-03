@@ -12,7 +12,7 @@ import {
 } from './components';
 
 import { useFormData, useDynamicList } from './hooks';
-import { TOTAL_STEPS, UPCOMING_DATES } from './constants';
+import { TOTAL_STEPS, UPCOMING_DATES, findSessionByLabel, OnboardingDate } from './constants';
 import { submitToGoogleSheets } from './utils/googleSheets';
 import { FigmaMember, MeetingParticipant } from './constants/formDefaults';
 
@@ -29,6 +29,7 @@ function App(): JSX.Element {
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [timeError, setTimeError] = useState<boolean>(false);
+  const [registeredSession, setRegisteredSession] = useState<OnboardingDate | undefined>();
 
   const { formData, errors, handleChange, resetForm, validateStep2, setFormData } = useFormData();
 
@@ -68,6 +69,8 @@ function App(): JSX.Element {
 
     try {
       await submitToGoogleSheets(formData);
+      // Keep the chosen session for the calendar download, the form is reset below
+      setRegisteredSession(findSessionByLabel(formData.onboardingTime));
       setIsSubmitted(true);
       resetForm();
       setCurrentStep(0);
@@ -84,7 +87,15 @@ function App(): JSX.Element {
   };
 
   if (isSubmitted) {
-    return <ThankYouPage onNewRegistration={() => setIsSubmitted(false)} />;
+    return (
+      <ThankYouPage
+        session={registeredSession}
+        onNewRegistration={() => {
+          setIsSubmitted(false);
+          setRegisteredSession(undefined);
+        }}
+      />
+    );
   }
 
   return (
