@@ -10,7 +10,8 @@
 // sheet and added to the calendar event people can download after registering.
 export const ONBOARDING_DATES = [
   { date: '2026-10-21', start: '13:00', end: '14:15', teamsLink: '' },
-  { date: '2026-11-26', start: '15:00', end: '16:15', teamsLink: '' }
+  { date: '2026-11-26', start: '15:00', end: '16:15', teamsLink: '' },
+  { date: '2026-12-12', start: '15:00', end: '16:15', teamsLink: 'https://teams.microsoft.com/meet/394791921103862?p=wX8zDZKVvJ6QaDbydM' },
 ];
 
 // TEDI related links
