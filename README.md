@@ -7,7 +7,7 @@ Registration form for TEDI onboarding sessions and Figma license requests, publi
 A four-step form:
 
 1. **Onboardingu aeg**: choose an onboarding session time. Only upcoming sessions are listed; when there are none, the step shows a notice and can be skipped
-2. **Projekti info**: the registrant's name and e-mail, project name, client, contractor and project manager (all required; the e-mail must be a valid address)
+2. **Projekti info**: contact person's name and e-mail (`Kontaktisiku nimi`, `Kontaktisiku e-post`), project name, client, contractor and project manager (all required; the e-mail must be a valid address)
 3. **Ligipääsud ja litsentsid**: team members who need a Figma license, and meeting participants
 4. **Lisainfo**: front-end framework and questions about using TEDI
 
@@ -37,7 +37,7 @@ npm install
 
 To check the setup, run the `testSetup` function in the Apps Script editor. It creates a `Registrations` sheet with headers.
 
-The sheet's columns are positional and the headers are only written when the sheet is created. When the script gains new columns, redeploy it (**Deploy → Manage deployments → Edit → New version**) and add the new headers to the end of the existing sheet's first row by hand. The latest additions are `Nimi`, `E-post` and `Teamsi Link` (columns K–M).
+The sheet's columns are positional and the headers are only written when the sheet is created. When the script gains new columns, redeploy it (**Deploy → Manage deployments → Edit → New version**) and add the new headers to the end of the existing sheet's first row by hand. The latest additions are `Kontaktisiku Nimi`, `Kontaktisiku E-post` and `Teamsi Link` (columns K–M).
 
 ### 3. Configure the environment
 

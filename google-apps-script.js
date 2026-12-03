@@ -32,8 +32,8 @@ const HEADERS = [
   'Koosoleku Osalejad',
   'Frontend Raamistik',
   'TEDI Kasutamise Küsimused',
-  'Nimi',
-  'E-post',
+  'Kontaktisiku Nimi',
+  'Kontaktisiku E-post',
   'Teamsi Link'
 ];
 

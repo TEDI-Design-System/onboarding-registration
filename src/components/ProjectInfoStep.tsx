@@ -18,10 +18,10 @@ interface Field {
 const REQUIRED_TEXT = 'See väli on kohustuslik';
 
 const FIELDS: Field[] = [
-  { id: 'name', label: 'Nimi', placeholder: 'Ees- ja perekonnanimi' },
+  { id: 'name', label: 'Kontaktisiku nimi', placeholder: 'Ees- ja perekonnanimi' },
   {
     id: 'email',
-    label: 'E-post',
+    label: 'Kontaktisiku e-post',
     placeholder: 'nimi@email.ee',
     type: 'email',
     errorText: 'Palun sisestage korrektne e-posti aadress',
