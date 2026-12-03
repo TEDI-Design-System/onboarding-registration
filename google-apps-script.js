@@ -19,11 +19,14 @@
 const SPREADSHEET_ID = 'YOUR_SPREADSHEET_ID_HERE';
 const SHEET_NAME = 'Registrations';
 
-// Columns are positional: add new ones at the end, and add the same header to
-// an existing sheet by hand (headers are only written when the sheet is created)
+// Columns are positional: HEADERS and rowData in doPost must stay in the same
+// order as the live sheet. Headers are only written when the sheet is created,
+// so a new column also needs its header added to the existing sheet by hand.
 const HEADERS = [
   'Timestamp',
   'Onboarding Aeg',
+  'Kontaktisiku Nimi',
+  'Kontaktisiku E-post',
   'Projekti Nimi',
   'Klient',
   'Töövõtja',
@@ -32,8 +35,6 @@ const HEADERS = [
   'Koosoleku Osalejad',
   'Frontend Raamistik',
   'TEDI Kasutamise Küsimused',
-  'Kontaktisiku Nimi',
-  'Kontaktisiku E-post',
   'Teamsi Link'
 ];
 
@@ -106,6 +107,8 @@ function doPost(e) {
     const rowData = [
       timestamp,
       data.onboardingTime || '',
+      data.name || '',
+      data.email || '',
       data.projectName || '',
       data.client || '',
       data.contractor || '',
@@ -114,8 +117,6 @@ function doPost(e) {
       data.meetingParticipants || '',
       data.frontendFramework || '',
       data.tediUsageQuestions || '',
-      data.name || '',
-      data.email || '',
       data.teamsLink || ''
     ];
 

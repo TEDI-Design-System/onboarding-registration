@@ -37,7 +37,7 @@ npm install
 
 To check the setup, run the `testSetup` function in the Apps Script editor. It creates a `Registrations` sheet with headers.
 
-The sheet's columns are positional and the headers are only written when the sheet is created. When the script gains new columns, redeploy it (**Deploy → Manage deployments → Edit → New version**) and add the new headers to the end of the existing sheet's first row by hand. The latest additions are `Kontaktisiku Nimi`, `Kontaktisiku E-post` and `Teamsi Link` (columns K–M).
+The sheet's columns are positional: `HEADERS` and the row in `doPost` must follow the live sheet's column order, and the headers are only written when the sheet is created. When the script gains new columns, add them to the existing sheet by hand in the same position, then redeploy the script (**Deploy → Manage deployments → Edit → New version**). The latest additions are `Kontaktisiku Nimi` and `Kontaktisiku E-post` (columns C–D) and `Teamsi Link` (column M, the last one).
 
 ### 3. Configure the environment
 
